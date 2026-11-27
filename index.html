@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/t180.png">
+<link rel="icon" href="icons/a192.png">
+<title>مدرّب الفنتك</title>
+<style>
+:root{--bg:#f5f5f7;--ink:#1d1d1f;--mute:#6e6e73;--line:#c9c9ce;--acc:#5b3fd1;--accd:#43299f;--accb:#ece8fb;--ok:#1f7a35;--okb:#d9f3df;--bad:#c4001a;--badb:#ffd9dd;--warn:#a34a00;--warnb:#ffe8c7;--r:16px}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Naskh Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:rgba(245,245,247,.88);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid #e3e3e8;padding-top:env(safe-area-inset-top)}
+.hd{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.brand{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px;white-space:nowrap}.brand svg{width:28px;height:28px}
+.pill{font-size:11.5px;font-weight:700;border-radius:99px;padding:2px 10px;background:#e8e8ed;color:var(--mute);white-space:nowrap}
+.sp{flex:1}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:6px 0 2px;line-height:1.4}h2{font-size:18px;margin:22px 0 10px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:14.5px}
+.card{background:#fff;border-radius:var(--r);padding:16px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.hero{display:flex;align-items:center;gap:16px}.ring{width:96px;height:96px;flex:none;position:relative}
+.ring svg{width:96px;height:96px;transform:rotate(90deg) scaleX(-1)}.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:21px}
+.hero h3{margin:0;font-size:17px}.hero p{margin:2px 0 0;color:var(--mute);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.kpi{text-align:center;padding:12px 6px}.kpi .v{font-size:25px;font-weight:800;line-height:1.3}.kpi .l{font-size:12.5px;color:var(--mute);font-weight:600}
+.week{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
+.day{flex:1;text-align:center;font-size:11.5px;color:var(--mute)}.dot{width:26px;height:26px;border-radius:50%;background:#ececf0;margin:3px auto 0;display:flex;align-items:center;justify-content:center;font-size:13px}
+.dot.on{background:var(--acc);color:#fff}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 18px;background:var(--acc);color:#fff;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.g{background:#e8e8ed;color:var(--ink)}.btn.full{width:100%;text-align:center}
+.chip{display:inline-block;border-radius:99px;padding:2px 10px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.chip.ok{background:var(--okb);color:var(--ok)}.chip.n{background:#ececf0;color:#515156}.chip.w{background:var(--warnb);color:var(--warn)}.chip.soon{background:#f0f0f3;color:#9a9aa1;border:1px dashed #c9c9ce}
+.lc{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-bottom:10px;text-decoration:none;color:inherit}
+.num{width:38px;height:38px;border-radius:12px;background:var(--accb);color:var(--accd);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.num.ok{background:var(--okb);color:var(--ok)}
+.lc .t{font-weight:700;line-height:1.5}.lc .s{font-size:13px;color:var(--mute)}.lc .g{flex:1;min-width:0}
+.body p{margin:0 0 14px;font-size:16.5px;line-height:1.95}
+.key{background:var(--accb);border-radius:14px;padding:12px 14px;font-weight:700;color:var(--accd);margin:6px 0 16px}
+.q{font-size:18px;font-weight:700;line-height:1.7;margin:6px 0 14px}
+.opt{display:block;width:100%;text-align:right;font:inherit;border:2px solid #e3e3e8;background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer;color:var(--ink)}
+.opt.ok{border-color:#2fa84f;background:var(--okb);color:#145a26;font-weight:700}.opt.no{border-color:#e0394f;background:var(--badb);color:#9b0016}.opt:disabled{cursor:default}
+.fb{border-radius:12px;padding:10px 12px;margin:4px 0 12px;font-size:14.5px}.fb.ok{background:var(--okb);color:#145a26}.fb.no{background:var(--badb);color:#9b0016}
+.bar{height:8px;border-radius:9px;background:#e3e3e8;overflow:hidden;margin:8px 0 16px}.bar i{display:block;height:100%;background:var(--acc);border-radius:9px}
+.big{font-size:54px;font-weight:800;text-align:center;line-height:1.2}
+input.s{width:100%;font:inherit;border:1px solid #d2d2d7;border-radius:12px;padding:11px 14px;margin-bottom:12px;background:#fff;outline:none}input.s:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(91,63,209,.18)}
+.tw{overflow-x:auto;border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:center;vertical-align:middle;line-height:1.7}
+th{background:#43299f;color:#fff;font-weight:700;white-space:nowrap}td.en{direction:ltr;white-space:nowrap}
+.tabbar{position:fixed;bottom:0;inset-inline:0;background:rgba(255,255,255,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #e3e3e8;padding-bottom:env(safe-area-inset-bottom);z-index:6}
+.tabbar div{max-width:760px;margin:0 auto;display:flex}
+.tabbar a{flex:1;text-align:center;padding:8px 4px 7px;color:var(--mute);text-decoration:none;font-size:12.5px;font-weight:700}
+.tabbar a.on{color:var(--acc)}.tabbar svg{width:24px;height:24px;display:block;margin:0 auto 1px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.back{display:inline-block;color:var(--acc);font-weight:700;text-decoration:none;margin-bottom:4px}
+.sk{height:84px;border-radius:16px;background:linear-gradient(90deg,#ececf0 25%,#f6f6f8 50%,#ececf0 75%);background-size:200% 100%;animation:sh 1.1s infinite;margin-bottom:10px}
+@keyframes sh{to{background-position:-200% 0}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(min-width:760px){.kpi .v{font-size:30px}}
+</style></head><body>
+<header><div class="hd"><div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#5b3fd1"/><path d="M8 22V10l8-3 8 3v12l-8 3z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M16 7v18M8 10l8 4 8-4" stroke="#fff" stroke-width="2" fill="none"/></svg>مدرّب الفنتك</div><span class="sp"></span></div></header>
+<main id="v"></main>
+<nav class="tabbar"><div>
+<a href="#/" data-t="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>الرئيسية</a>
+<a href="#/lessons" data-t="lessons"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19a2 2 0 012-2h13"/></svg>الدروس</a>
+<a href="#/glossary" data-t="glossary"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>المصطلحات</a>
+</div></nav>
+<script src="data.js"></script>
+<script>
+(function(){
+var KEY='fl|state2',V=document.getElementById('v');
+function $(s){return document.querySelector(s)}
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function ds(off){var d=new Date(Date.now()-(off||0)*864e5);return new Intl.DateTimeFormat('en-CA',{}).format(d)}
+function sample(){var o={done:{},days:[ds(0),ds(1)],v:2};o.done[1]={s:3,at:ds(1)};o.done[2]={s:2,at:ds(1)};o.done[3]={s:3,at:ds(0)};return o}
+function load(){try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.v===2)return o}catch(e){}var s=sample();localStorage.setItem(KEY,JSON.stringify(s));return s}
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+var S=load();
+function streak(){var n=0,i=S.days.indexOf(ds(0))>=0?0:1;while(S.days.indexOf(ds(i))>=0){n++;i++}return n}
+function nDone(){return Object.keys(S.done).length}
+function avg(){var k=Object.keys(S.done);if(!k.length)return 0;var t=0;k.forEach(function(x){t+=S.done[x].s});return Math.round(t/(k.length*3)*100)}
+function nextL(){for(var i=0;i<LESSONS.length;i++)if(!S.done[LESSONS[i].id])return LESSONS[i];return null}
+function ring(p){var c=2*Math.PI*40,o=c*(1-p/100);return '<div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="#e3e3e8" stroke-width="10"/><circle cx="50" cy="50" r="40" fill="none" stroke="#5b3fd1" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+c.toFixed(1)+'" stroke-dashoffset="'+o.toFixed(1)+'"/></svg><b>'+ar(p)+'٪</b></div>'}
+function lcard(l){var d=S.done[l.id];return '<a class="card lc" href="#/lesson/'+l.id+'"><div class="num'+(d?' ok':'')+'">'+ar(l.id)+'</div><div class="g"><div class="t">'+esc(l.t)+'</div><div class="s">قراءة '+ar(l.m)+' دقائق</div></div>'+(d?'<span class="chip ok">'+ar(d.s)+'/'+ar(3)+'</span>':'<span class="chip n">لم يبدأ</span>')+'</a>'}
+var DN=['أحد','إثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت'];
+function week(){var h='';for(var i=6;i>=0;i--){var s=ds(i),d=new Date(s+'T12:00:00Z').getUTCDay(),on=S.days.indexOf(s)>=0;h+='<div class="day">'+DN[d]+'<div class="dot'+(on?' on':'')+'">'+(on?'✓':'')+'</div></div>'}return h}
+function sk(n){var h='';for(var i=0;i<n;i++)h+='<div class="sk"></div>';return h}
+function home(){var p=Math.round(nDone()/LESSONS.length*100),nx=nextL(),st=streak();
+var h='<h1>مرحبًا بك</h1><p class="sub">تعلّم لغة المدفوعات خطوة بخطوة، درس قصير واختبار سريع كل يوم.</p>';
+h+='<div class="card hero">'+ring(p)+'<div><h3>تقدمك الإجمالي</h3><p>أنهيت '+ar(nDone())+' من '+ar(LESSONS.length)+' دروس</p></div></div>';
+h+='<div class="kpis"><div class="card kpi"><div class="v">'+ar(nDone())+'</div><div class="l">دروس مكتملة</div></div><div class="card kpi"><div class="v">'+ar(avg())+'٪</div><div class="l">متوسط الاختبارات</div></div><div class="card kpi"><div class="v">'+ar(st)+'</div><div class="l">أيام متتالية</div></div></div>';
+h+='<div class="card" style="margin-top:10px"><b>سلسلة الأيام</b><div class="week">'+week()+'</div></div>';
+if(nx)h+='<h2>تابع من حيث توقفت</h2>'+lcard(nx);else h+='<div class="card" style="margin-top:12px">أحسنت! أنهيت كل الدروس. يمكنك إعادة أي اختبار لتحسين نتيجتك.</div>';
+h+='<div class="row" style="margin-top:6px"><span class="chip soon">الدروس الصوتية قريبًا</span></div>';
+h+='<div class="row" style="margin-top:16px"><button class="btn g" id="rs">إعادة البيانات التجريبية</button><button class="btn g" id="xp">تنزيل Excel</button></div>';
+return h}
+function lessons(){var h='<h1>الدروس</h1><p class="sub">'+ar(LESSONS.length)+' دروس قصيرة، وكل درس ينتهي باختبار من ثلاثة أسئلة.</p>';LESSONS.forEach(function(l){h+=lcard(l)});return h}
+function lesson(id){var l=LESSONS.filter(function(x){return x.id==id})[0];if(!l)return lessons();var d=S.done[l.id];
+var h='<a class="back" href="#/lessons">‹ كل الدروس</a><h1>'+esc(l.t)+'</h1><p class="sub">الدرس '+ar(l.id)+' · قراءة '+ar(l.m)+' دقائق'+(d?' · نتيجتك '+ar(d.s)+' من '+ar(3):'')+'</p><div class="card body">';
+l.p.forEach(function(x){h+='<p>'+esc(x)+'</p>'});h+='<div class="key">الخلاصة: '+esc(l.k)+'</div><a class="btn full" href="#/quiz/'+l.id+'">'+(d?'أعد الاختبار':'ابدأ الاختبار')+'</a></div>';return h}
+var Q=null;
+function quiz(id){var l=LESSONS.filter(function(x){return x.id==id})[0];if(!l)return lessons();Q={l:l,i:0,s:0,a:false};return qv()}
+function qv(){var l=Q.l;if(Q.i>=3){var first=!S.done[l.id];var old=S.done[l.id];if(first||Q.s>=old.s)S.done[l.id]={s:Q.s,at:ds(0)};if(S.days.indexOf(ds(0))<0)S.days.push(ds(0));save();
+var msg=Q.s==3?'ممتاز! إجابات كلها صحيحة.':Q.s==2?'جيد جدًا. راجع الخلاصة وحاول مجددًا للدرجة الكاملة.':'لا بأس. أعد قراءة الدرس وحاول مرة أخرى.';
+var nx=nextL();return '<a class="back" href="#/lessons">‹ كل الدروس</a><h1>نتيجة الاختبار</h1><div class="card"><div class="big" style="color:'+(Q.s==3?'var(--ok)':Q.s==2?'var(--warn)':'var(--bad)')+'">'+ar(Q.s)+' / '+ar(3)+'</div><p style="text-align:center;margin:6px 0 16px">'+msg+'</p><div class="row"><a class="btn g" style="flex:1;text-align:center" href="#/quiz/'+l.id+'">أعد الاختبار</a>'+(nx?'<a class="btn" style="flex:1;text-align:center" href="#/lesson/'+nx.id+'">الدرس التالي</a>':'<a class="btn" style="flex:1;text-align:center" href="#/">الرئيسية</a>')+'</div></div>'}
+var q=l.q[Q.i],h='<a class="back" href="#/lesson/'+l.id+'">‹ العودة للدرس</a><h1>اختبار: '+esc(l.t)+'</h1><p class="sub">سؤال '+ar(Q.i+1)+' من '+ar(3)+'</p><div class="bar"><i style="width:'+Math.round(Q.i/3*100)+'%"></i></div><div class="card"><div class="q">'+esc(q.q)+'</div><div id="os">';
+q.o.forEach(function(o,k){h+='<button class="opt" data-k="'+k+'">'+esc(o)+'</button>'});return h+'</div><div id="fb"></div></div>'}
+function ans(k){if(Q.a)return;Q.a=true;var q=Q.l.q[Q.i],bs=document.querySelectorAll('.opt');bs.forEach(function(b,i){b.disabled=true;if(i==q.a)b.classList.add('ok');else if(i==k)b.classList.add('no')});
+var ok=k==q.a;if(ok)Q.s++;$('#fb').innerHTML='<div class="fb '+(ok?'ok':'no')+'"><b>'+(ok?'إجابة صحيحة. ':'إجابة غير صحيحة. ')+'</b>'+esc(q.e)+'</div><button class="btn full" id="nx">'+(Q.i>=2?'عرض النتيجة':'السؤال التالي')+'</button>'}
+function gl(f){var t=TERMS.slice().sort(function(a,b){return a[0].toLowerCase()<b[0].toLowerCase()?-1:1}),r='';f=(f||'').trim().toLowerCase();var n=0;
+t.forEach(function(x){if(f&&x[0].toLowerCase().indexOf(f)<0&&x[1].indexOf(f)<0)return;n++;r+='<tr><td class="en">'+esc(x[0])+'</td><td>'+esc(x[1])+'</td></tr>'});
+return n?'<table><tr><th>المصطلح</th><th>التعريف</th></tr>'+r+'</table>':'<div class="card" style="text-align:center;color:var(--mute)">لا توجد نتائج مطابقة.</div>'}
+function glossary(){return '<h1>المصطلحات</h1><p class="sub">'+ar(TERMS.length)+' مصطلحًا مرتبة أبجديًا حسب الاسم الإنجليزي.</p><input class="s" id="gs" type="search" placeholder="ابحث بالإنجليزية أو بالعربية" aria-label="بحث"><div class="tw" id="gt">'+gl('')+'</div><div class="row" style="margin-top:12px"><button class="btn g" id="xp">تنزيل Excel</button></div>'}
+function xe(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function xml(name,rows){var r=rows.map(function(row,i){return '<Row>'+row.map(function(c){return '<Cell ss:StyleID="'+(i==0?'h':'d')+'"><Data ss:Type="String">'+xe(c)+'</Data></Cell>'}).join('')+'</Row>'}).join('');
+return '<Worksheet ss:Name="'+name+'"><Table>'+row0(rows)+r+'</Table><WorksheetOptions xmlns="urn:schemas-microsoft-com:office:excel"><DisplayRightToLeft/></WorksheetOptions></Worksheet>'}
+function row0(rows){var n=rows[0].length,s='';for(var i=0;i<n;i++)s+='<Column ss:AutoFitWidth="1" ss:Width="'+(i==n-1&&n==2?330:150)+'"/>';return s}
+function exp(){var g=[['المصطلح','التعريف']].concat(TERMS.slice().sort(function(a,b){return a[0].toLowerCase()<b[0].toLowerCase()?-1:1}));
+var p=[['الدرس','الحالة','نتيجة الاختبار']].concat(LESSONS.map(function(l){var d=S.done[l.id];return [l.t,d?'مكتمل':'لم يبدأ',d?d.s+' / 3':'-']}));
+var x='<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="h"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/></Borders><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#43299F" ss:Pattern="Solid"/></Style><Style ss:ID="d"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style></Styles>'+xml('المصطلحات',g)+xml('التقدم',p)+'</Workbook>';
+var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+x],{type:'application/vnd.ms-excel'}));a.download='fintech-learning.xls';document.body.appendChild(a);a.click();a.remove()}
+var seen={},tm=0;
+function route(){var h=(location.hash||'#/').slice(1),p=h.split('/'),r=p[1]||'';var tab=r=='lesson'||r=='quiz'||r=='lessons'?'lessons':r=='glossary'?'glossary':'home';
+document.querySelectorAll('.tabbar a').forEach(function(a){a.classList.toggle('on',a.dataset.t==tab)});
+clearTimeout(tm);var f=function(){
+if(r=='lessons')V.innerHTML=lessons();else if(r=='lesson')V.innerHTML=lesson(p[2]);else if(r=='quiz')V.innerHTML=quiz(p[2]);else if(r=='glossary')V.innerHTML=glossary();else V.innerHTML=home();window.scrollTo(0,0)};
+if(!seen[tab]&&r!='quiz'){seen[tab]=1;V.innerHTML='<div class="sk" style="height:40px;width:50%"></div>'+sk(r=='glossary'?5:4);tm=setTimeout(f,420)}else f()}
+document.addEventListener('click',function(e){var t=e.target;
+if(t.classList.contains('opt'))ans(+t.dataset.k);
+else if(t.id=='nx'){Q.i++;V.innerHTML=qv();window.scrollTo(0,0)}
+else if(t.id=='rs'){S=sample();save();seen={};route()}
+else if(t.id=='xp')exp()});
+document.addEventListener('input',function(e){if(e.target.id=='gs')$('#gt').innerHTML=gl(e.target.value)});
+window.addEventListener('hashchange',route);route();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script></body></html>

@@ -1,0 +1,42 @@
+# Fintech Learning Coach
+
+An Arabic, right-to-left learning app for payments and fintech basics. Short lessons, a quiz after each lesson, a searchable glossary, a daily streak and a progress ring. Interface language is Arabic; payment terms such as Interchange, Settlement and KYC stay in English where practitioners use them.
+
+Everything runs in the browser. Progress is kept in the device's local storage, and the app has no backend, no build step and no dependencies. Results can be downloaded as an Excel file.
+
+| Home | Lessons |
+|---|---|
+| ![Home](docs/home.png) | ![Lessons](docs/lessons.png) |
+
+## Features
+
+- Ten short lessons, each ending with a quiz
+- Quiz results with score tracking and average
+- Glossary with search
+- Daily streak and overall progress
+- Reset to the sample progress, download results as Excel
+- Installable as a PWA and works offline
+
+## Add your own content
+
+Lessons, quiz questions and glossary terms live in `data.js`. Edit that file to teach a different topic; no other change is needed.
+
+## Run it
+
+```
+python3 -m http.server 8000
+```
+
+Then visit http://localhost:8000.
+
+## Deploy
+
+The folder is static, so any static host works. For Cloudflare Workers static assets: `npx wrangler deploy`.
+
+## Android
+
+The Releases page has a ready-to-install APK with the same files packaged for offline use. Android asks you to allow installing from your browser or file manager the first time.
+
+## Licence
+
+MIT. See `LICENSE`.
