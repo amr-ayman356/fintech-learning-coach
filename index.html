@@ -57,6 +57,7 @@ th{background:#43299f;color:#fff;font-weight:700;white-space:nowrap}td.en{direct
 .tabbar a.on{color:var(--acc)}.tabbar svg{width:24px;height:24px;display:block;margin:0 auto 1px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .back{display:inline-block;color:var(--acc);font-weight:700;text-decoration:none;margin-bottom:4px}
 .sk{height:84px;border-radius:16px;background:linear-gradient(90deg,#ececf0 25%,#f6f6f8 50%,#ececf0 75%);background-size:200% 100%;animation:sh 1.1s infinite;margin-bottom:10px}
+.pl{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:12px 14px}.pp{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.pp svg{width:24px;height:24px;fill:#fff}.pp .ic-s{display:none}.pl.on .ic-s{display:block}.pl.on .ic-p{display:none}.pm{flex:1;min-width:0}.pt{font-weight:700;font-size:14.5px;line-height:1.4}.pl input[type=range]{width:100%;margin:6px 0 2px;accent-color:var(--acc);direction:rtl}.ps{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);direction:rtl}.ps span{direction:ltr;unicode-bidi:isolate}.pe{font-size:12.5px;color:var(--bad);min-height:0}.sp2{flex:none;font:inherit;font-weight:800;font-size:13px;border:0;border-radius:99px;padding:7px 11px;background:#e8e8ed;color:var(--ink);cursor:pointer;direction:ltr}
 @keyframes sh{to{background-position:-200% 0}}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 @media(min-width:760px){.kpi .v{font-size:30px}}
@@ -100,8 +101,25 @@ h+='<div class="row" style="margin-top:16px"><button class="btn g" id="rs">إع�
 return h}
 function lessons(){var h='<h1>الدروس</h1><p class="sub">'+ar(LESSONS.length)+' دروس قصيرة، وكل درس ينتهي باختبار من ثلاثة أسئلة.</p>';LESSONS.forEach(function(l){h+=lcard(l)});return h}
 function lesson(id){var l=LESSONS.filter(function(x){return x.id==id})[0];if(!l)return lessons();var d=S.done[l.id];
-var h='<a class="back" href="#/lessons">‹ كل الدروس</a><h1>'+esc(l.t)+'</h1><p class="sub">الدرس '+ar(l.id)+' · قراءة '+ar(l.m)+' دقائق'+(d?' · نتيجتك '+ar(d.s)+' من '+ar(3):'')+'</p><div class="card body">';
+var h='<a class="back" href="#/lessons">‹ كل الدروس</a><h1>'+esc(l.t)+'</h1><p class="sub">الدرس '+ar(l.id)+' · قراءة '+ar(l.m)+' دقائق'+(d?' · نتيجتك '+ar(d.s)+' من '+ar(3):'')+'</p>'+player(l.id)+'<div class="card body">';
 l.p.forEach(function(x){h+='<p>'+esc(x)+'</p>'});h+='<div class="key">الخلاصة: '+esc(l.k)+'</div><a class="btn full" href="#/quiz/'+l.id+'">'+(d?'أعد الاختبار':'ابدأ الاختبار')+'</a></div>';return h}
+var AUDIO='https://github.com/amr-ayman356/fintech-learning-coach/releases/download/audio/',AU=null,SP=[1,1.25,1.5];
+function player(id){return '<div class="card pl" data-id="'+id+'"><button class="pp" id="pp" aria-label="تشغيل"><svg viewBox="0 0 24 24" class="ic-p"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="ic-s"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button><div class="pm"><div class="pt">استمع إلى الدرس</div><input type="range" id="pr" min="0" max="1000" value="0" step="1" aria-label="موضع التشغيل"><div class="ps"><span id="pc">٠:٠٠</span><span id="pd"></span></div><div class="pe" id="pe"></div></div><button class="sp2" id="sp" aria-label="سرعة التشغيل">١x</button></div>'}
+function tf(t){if(!isFinite(t))return '';var m=Math.floor(t/60),s=Math.floor(t%60);return ar(m)+':'+ar((s<10?'0':'')+s)}
+function stopAudio(){var a=AU;AU=null;if(a){try{a.pause()}catch(e){}a.removeAttribute('src');a.load()}}
+function pset(on){var c=document.querySelector('.pl');if(c)c.classList.toggle('on',on)}
+function pinit(){var c=document.querySelector('.pl');if(!c)return;var id=c.dataset.id,pr=$('#pr'),pe=$('#pe');
+function mk(){var a=new Audio();a.preload='none';a.src=AUDIO+'lesson-'+id+'.m4a';a.playbackRate=SP[spi];
+a.addEventListener('timeupdate',function(){if(AU!==a)return;if(a.duration)pr.value=Math.round(a.currentTime/a.duration*1000);$('#pc').textContent=tf(a.currentTime)});
+a.addEventListener('loadedmetadata',function(){if(AU!==a)return;$('#pd').textContent=tf(a.duration)});
+a.addEventListener('ended',function(){if(AU!==a)return;pset(false);pr.value=0});
+a.addEventListener('pause',function(){if(AU!==a)return;pset(false)});a.addEventListener('playing',function(){if(AU!==a)return;pset(true);pe.textContent=''});
+a.addEventListener('waiting',function(){if(AU!==a)return;pe.textContent='جارٍ التحميل...'});
+a.addEventListener('error',function(){if(AU!==a)return;pset(false);pe.textContent='تعذّر تشغيل الصوت. تحتاج إلى اتصال بالإنترنت.'});return a}
+$('#pp').onclick=function(){if(!AU)AU=mk();if(AU.paused){pe.textContent='جارٍ التحميل...';AU.play().catch(function(){pe.textContent='تعذّر تشغيل الصوت. تحتاج إلى اتصال بالإنترنت.'})}else AU.pause()};
+pr.oninput=function(){if(AU&&AU.duration)AU.currentTime=pr.value/1000*AU.duration};
+$('#sp').onclick=function(){spi=(spi+1)%SP.length;this.textContent=ar(String(SP[spi]).replace('.25','٫٢٥').replace('.5','٫٥'))+'x';if(AU)AU.playbackRate=SP[spi]}}
+var spi=0;
 var Q=null;
 function quiz(id){var l=LESSONS.filter(function(x){return x.id==id})[0];if(!l)return lessons();Q={l:l,i:0,s:0,a:false};return qv()}
 function qv(){var l=Q.l;if(Q.i>=3){var first=!S.done[l.id];var old=S.done[l.id];if(first||Q.s>=old.s)S.done[l.id]={s:Q.s,at:ds(0)};if(S.days.indexOf(ds(0))<0)S.days.push(ds(0));save();
@@ -124,10 +142,10 @@ var p=[['الدرس','الحالة','نتيجة الاختبار']].concat(LESSO
 var x='<?xml version="1.0"?><?mso-application progid="Excel.Sheet"?><Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet"><Styles><Style ss:ID="h"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/></Borders><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#43299F" ss:Pattern="Solid"/></Style><Style ss:ID="d"><Alignment ss:Horizontal="Center" ss:Vertical="Center" ss:WrapText="1"/><Borders><Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Top" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Left" ss:LineStyle="Continuous" ss:Weight="1"/><Border ss:Position="Right" ss:LineStyle="Continuous" ss:Weight="1"/></Borders></Style></Styles>'+xml('المصطلحات',g)+xml('التقدم',p)+'</Workbook>';
 var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+x],{type:'application/vnd.ms-excel'}));a.download='fintech-learning.xls';document.body.appendChild(a);a.click();a.remove()}
 var seen={},tm=0;
-function route(){var h=(location.hash||'#/').slice(1),p=h.split('/'),r=p[1]||'';var tab=r=='lesson'||r=='quiz'||r=='lessons'?'lessons':r=='glossary'?'glossary':'home';
+function route(){stopAudio();var h=(location.hash||'#/').slice(1),p=h.split('/'),r=p[1]||'';var tab=r=='lesson'||r=='quiz'||r=='lessons'?'lessons':r=='glossary'?'glossary':'home';
 document.querySelectorAll('.tabbar a').forEach(function(a){a.classList.toggle('on',a.dataset.t==tab)});
 clearTimeout(tm);var f=function(){
-if(r=='lessons')V.innerHTML=lessons();else if(r=='lesson')V.innerHTML=lesson(p[2]);else if(r=='quiz')V.innerHTML=quiz(p[2]);else if(r=='glossary')V.innerHTML=glossary();else V.innerHTML=home();window.scrollTo(0,0)};
+if(r=='lessons')V.innerHTML=lessons();else if(r=='lesson'){V.innerHTML=lesson(p[2]);pinit()}else if(r=='quiz')V.innerHTML=quiz(p[2]);else if(r=='glossary')V.innerHTML=glossary();else V.innerHTML=home();window.scrollTo(0,0)};
 if(!seen[tab]&&r!='quiz'){seen[tab]=1;V.innerHTML='<div class="sk" style="height:40px;width:50%"></div>'+sk(r=='glossary'?5:4);tm=setTimeout(f,420)}else f()}
 document.addEventListener('click',function(e){var t=e.target;
 if(t.classList.contains('opt'))ans(+t.dataset.k);

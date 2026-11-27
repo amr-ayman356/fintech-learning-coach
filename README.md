@@ -15,7 +15,12 @@ Everything runs in the browser. Progress is kept in the device's local storage, 
 - Glossary with search
 - Daily streak and overall progress
 - Reset to the sample progress, download results as Excel
-- Installable as a PWA and works offline
+- Audio for every lesson, streamed only when you tap play (play and pause, a seek bar, 1x, 1.25x and 1.5x speed)
+- Installable as a PWA and works offline (the audio needs an internet connection)
+
+## Audio
+
+The lesson audio is not part of the app. Each lesson plays a file from this repository's `audio` release (`lesson-1.m4a` to `lesson-10.m4a`), loaded only when the play button is tapped. The page and the Android app stay the same size, and everything except the audio still works offline. To use your own recordings, upload files with the same names to a release and change the `AUDIO` address near the top of the script in `index.html`.
 
 ## Add your own content
 
